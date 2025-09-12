@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout example</title>
+
+    <style>
+        body {
+            font-size: 20px;
+            background-color: #f8f9fa;
+        }
+
+        form {
+            width: 100%;
+        }
+
+        #main {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            gap: 50px;
+        }
+
+        #leftmain {
+            flex: 3;
+        }
+
+        #rightmain {
+            flex: 1;
+        }
+
+
+        #nameinput {
+            display: flex;
+        }
+
+        #titles {
+            max-width: 60%;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px 16px;
+            margin: 8px 0;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #258dfd;
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 6px;
+        }
+
+        #fnameinput {
+            margin: 10px;
+            margin-left: 0;
+        }
+
+        #lnameinput {
+            margin: 10px;
+        }
+
+        .prefix {
+            background-color: #ddd;
+            padding: 8px 14px;
+            border: 1px solid #ccc;
+            border-radius: 10px 0 0 10px;
+            font-size: 18px;
+        }
+
+        .inputprefix input {
+            flex: 1;
+            padding: 8px 16px;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-left: none;
+            border-radius: 0 10px 10px 0;
+            box-sizing: border-box;
+        }
+
+        .inputprefix {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin: 8px 0;
+        }
+
+        #countrystateinput {
+            display: flex;
+        }
+        #countryinput {
+            margin-right: 20px;
+        }
+
+        #bottom {
+            font-size: 17px;
+            text-align: center;
+            margin: 0 auto; 
+            margin-top: 100px;
+            margin-bottom: 70px;
+            line-height: 1.7; 
+        }
+
+        #bottom a {
+            color: #0b6ffd;
+            margin: 7px;
+        }
+
+        #main5 input[type="submit"]{
+            font-size: 20px;
+            background-color: #0b6ffd;
+            color: #ffffff;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            line-height: 160%;
+            width: 100%;
+            border: none;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div id="whole">
+        <img src="logo.png" alt="Logo" style="display: block; margin: 0 auto 30px; max-width: 110px;">
+        <div id="titles">
+            <h1>Checkout form</h1>
+            <p>Below is an example form built entirely with Bootstrap’s form controls. Each required form group has
+                a
+                validation
+                state that can be triggered by attempting to submit the form without completing it.</p>
+        </div>
+        <div id="main">
+            <div id="leftmain">
+                <div id="inputs">
+                    <form id="checkoutForm" action="" method="get">
+                        <div id="main1">
+                            <h3>Billing address</h3>
+                            <div id="nameinput">
+                                <div id="fnameinput">
+                                    <label>First name</label><br>
+                                    <input type="text" name="f_name" required>
+                                </div>
+                                <div id="lnameinput">
+                                    <label>Last name</label><br>
+                                    <input type="text" name="l_name" required>
+                                </div>
+                            </div>
+
+                            <div id="birthdateinput">
+                                <label>Birth date</label><br>
+                                <input type="date" name="birthdate" required>
+                            </div>
+
+                            <div id="unameinput">
+                                <label>Username</label><br>
+                                <div class="inputprefix">
+                                    <span class="prefix">@</span>
+                                    <input type="text" name="u_name" placeholder="Username" required></input>
+                                </div>
+                            </div>
+
+                            <div id="emailinput">
+                                <label>Email<span>(Optional)</span></label><br>
+                                <input type="email" name="email" placeholder="you@example.com">
+                            </div>
+
+                            <div id="countrystateinput">
+                                <div id="countryinput">
+                                    <label for="country">Country</label><br>
+                                    <select id="country" name="country" required>
+                                        <option value="" selected>Choose...</option>
+                                        <option value="us">United States</option>
+                                    </select>
+                                </div>
+                                <div id="stateinput">
+                                    <label for="state">State</label><br>
+                                    <select id="state" name="state" required>
+                                        <option value="" selected>Choose...</option>
+                                        <option value="california">California</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="main2">
+                            <div id="checkbox">
+                                <input type="checkbox" name="sameaddress" id="sameaddress" value="true">
+                                <label for="sameaddress">Shipping address is the same as my billing address</label><br>
+                                <input type="checkbox" name="saveinfo" id="saveinfo" value="true">
+                                <label for="saveinfo">Save this information for next time</label>
+                            </div>
+                        </div>
+
+                        <div id="main3">
+                            <h3>Payment</h3>
+                            <div id="paymentinput">
+                                <input type="radio" name="payment" id="credit" value="credit" checked>
+                                <label for="credit">Credit card</label><br>
+                                <input type="radio" name="payment" id="debit" value="debit">
+                                <label for="debit">Debit card</label><br>
+                                <input type="radio" name="payment" id="paypal" value="paypal">
+                                <label for="paypal">Pay Pal</label><br>
+                            </div>
+                        </div>
+
+                        <div id="main4">
+                            <h3>Any request?</h3>
+                            <textarea id="request" name="request" rows="5" cols="40"
+                                placeholder="Is there any request?"></textarea>
+                        </div>
+
+                        <div id="main5">
+                            <input type="submit" value="Continue to checkout">
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div id="rightmain" style="background-color: white;">
+                <h3 style="color: #258dfd; background-color: #f8f9fa; padding: 10px; margin-top: 0;">Your cart</h3><br>
+                <label style="padding-left: 30px;">Omission</label>
+            </div>
+        </div>
+        <div id="bottom">
+            <label style="color: #6c757d;">© 2017–2022 Company Name</label><br>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Support</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

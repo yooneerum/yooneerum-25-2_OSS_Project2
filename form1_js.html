@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout example</title>
+
+    <style>
+        body {
+            font-size: 20px;
+            background-color: #f8f9fa;
+        }
+
+        form {
+            width: 100%;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 4px;
+            margin-top: 10px;
+        }
+
+
+        input,
+        select,
+        textarea {
+            margin-top: 0;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        #main {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            gap: 50px;
+        }
+
+        #leftmain {
+            flex: 3;
+        }
+
+        #rightmain {
+            flex: 1;
+        }
+
+
+        #nameinput {
+            display: flex;
+        }
+
+        #titles {
+            max-width: 60%;
+            text-align: center;
+            margin: 0 auto;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px 16px;
+            margin-bottom: 6px;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #258dfd;
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 6px;
+        }
+
+        #fnameinput {
+            margin: 10px;
+            margin-left: 0;
+        }
+
+        #lnameinput {
+            margin: 10px;
+        }
+
+        .prefix {
+            background-color: #ddd;
+            padding: 8px 14px;
+            border: 1px solid #ccc;
+            border-radius: 10px 0 0 10px;
+            font-size: 18px;
+            border-right: none;
+            margin-bottom: 6px;
+        }
+
+        .inputprefix input {
+            flex: 1;
+            padding: 8px 16px;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-radius: 0 10px 10px 0;
+            box-sizing: border-box;
+        }
+
+        .inputprefix {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin: 8px 0;
+        }
+
+        #countrystateinput {
+            display: flex;
+        }
+
+        #countryinput {
+            margin-right: 20px;
+        }
+
+        #bottom {
+            font-size: 17px;
+            text-align: center;
+            margin: 0 auto;
+            margin-top: 100px;
+            margin-bottom: 70px;
+            line-height: 1.7;
+        }
+
+        #bottom a {
+            color: #0b6ffd;
+            margin: 7px;
+        }
+
+        #main5 input[type="submit"] {
+            font-size: 20px;
+            background-color: #0b6ffd;
+            color: #ffffff;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            line-height: 160%;
+            width: 100%;
+            border: none;
+        }
+
+        input.invalid {
+            border-color: red;
+        }
+
+        select.invalid {
+            border-color: red;
+        }
+
+        small.error-message {
+            color: red;
+            font-size: 14px;
+            display: block;
+            margin-top: 2px;
+        }
+
+        input[type="checkbox"]+label {
+            display: inline-block;
+            margin-right: 12px;
+            margin-top: 0;
+        }
+
+        input[type="radio"]+label {
+            display: inline-block;
+            margin-right: 12px;
+            margin-top: 0;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .checkbox-group label,
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div id="whole">
+        <img src="logo.png" alt="Logo" style="display: block; margin: 0 auto 30px; max-width: 110px;">
+        <div id="titles">
+            <h1>Checkout form</h1>
+            <p>Below is an example form built entirely with Bootstrap’s form controls. Each required form group has
+                a
+                validation
+                state that can be triggered by attempting to submit the form without completing it.</p>
+        </div>
+        <div id="main">
+            <div id="leftmain">
+                <div id="inputs">
+                    <form id="checkoutForm" action="" method="get">
+                        <div id="main1">
+                            <h3>Billing address</h3>
+                            <div id="nameinput">
+                                <div id="fnameinput">
+                                    <label>First name</label>
+                                    <input type="text" name="f_name">
+                                    <small class="error-message" id="fname_error"></small>
+                                </div>
+                                <div id="lnameinput">
+                                    <label>Last name</label>
+                                    <input type="text" name="l_name">
+                                    <small class="error-message" id="lname_error"></small>
+                                </div>
+                            </div>
+
+                            <div id="birthdateinput">
+                                <label>Birth date</label>
+                                <input type="date" name="birthdate">
+                                <small class="error-message" id="birth_error"></small>
+                            </div>
+
+                            <div id="unameinput">
+                                <label>Username</label>
+                                <div class="inputprefix">
+                                    <span class="prefix">@</span>
+                                    <input type="text" name="u_name" placeholder="Username"></input>
+                                </div>
+                                <small class="error-message" id="username_error"></small>
+                            </div>
+
+                            <div id="emailinput">
+                                <label>Email<span>(Optional)</span></label>
+                                <input type="email" name="email" placeholder="you@example.com">
+                                <small class="error-message" id="email_error"></small>
+                            </div>
+
+                            <div id="countrystateinput">
+                                <div id="countryinput">
+                                    <label for="country">Country</label>
+                                    <select id="country" name="country">
+                                        <option value="" selected>Choose...</option>
+                                        <option value="us">United States</option>
+                                    </select>
+                                    <small class="error-message" id="country_error"></small>
+                                </div>
+                                <div id="stateinput">
+                                    <label for="state">State</label>
+                                    <select id="state" name="state">
+                                        <option value="" selected>Choose...</option>
+                                        <option value="california">California</option>
+                                    </select>
+                                    <small class="error-message" id="state_error"></small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="main2">
+                            <div id="checkbox" class="checkbox-group">
+                                <label for="sameaddress"><input type="checkbox" name="sameaddress" id="sameaddress"
+                                        value="true">
+                                    Shipping address is the same as my billing address</label>
+                                <label for="saveinfo"><input type="checkbox" name="saveinfo" id="saveinfo" value="true">
+                                    Save this information for next time</label>
+                            </div>
+                        </div>
+
+                        <div id="main3">
+                            <h3>Payment</h3>
+                            <div id="paymentinput" class="radio-group">
+                                <label for="credit"><input type="radio" name="payment" id="credit" value="credit"
+                                        checked>Credit card</label>
+                                <label for="debit"><input type="radio" name="payment" id="debit" value="debit">Debit
+                                    card</label>
+                                <label for="paypal"><input type="radio" name="payment" id="paypal" value="paypal">
+                                    Pay Pal</label>
+                            </div>
+                        </div>
+
+                        <div id="main4">
+                            <h3>Any request?</h3>
+                            <textarea id="request" name="request" rows="5" cols="40"
+                                placeholder="Is there any request?"></textarea>
+                        </div>
+
+                        <div id="main5">
+                            <input type="submit" value="Continue to checkout">
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div id="rightmain" style="background-color: white;">
+                <h3 style="color: #258dfd; background-color: #f8f9fa; padding: 10px; margin-top: 0;">Your cart</h3><br>
+                <label style="padding-left: 30px;">Omission</label>
+            </div>
+        </div>
+        <div id="bottom">
+            <label style="color: #6c757d;">© 2017–2022 Company Name</label><br>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Support</a>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("checkoutForm");
+        form.addEventListener("submit", function (event) {
+            let valid = true;
+            const firstName = document.getElementsByName("f_name")[0];
+            const firstNameError = document.getElementById("fname_error");
+            if (!firstName.value) {
+                valid = false;
+                firstName.classList.add("invalid");
+                firstNameError.textContent = "Valid first name is required.";
+            } else {
+                firstName.classList.remove("invalid");
+                firstNameError.textContent = "";
+            }
+
+            const lastName = document.getElementsByName("l_name")[0];
+            const lastNameError = document.getElementById("lname_error");
+            if (!lastName.value) {
+                valid = false;
+                lastName.classList.add("invalid");
+                lastNameError.textContent = "Valid last name is required.";
+            } else {
+                lastName.classList.remove("invalid");
+                lastNameError.textContent = "";
+            }
+
+            const birthdate = document.getElementsByName("birthdate")[0];
+            const birthdateError = document.getElementById("birth_error");
+            if (!birthdate.value) {
+                valid = false;
+                birthdate.classList.add("invalid");
+                birthdateError.textContent = "Valid birthdate is required.";
+            } else {
+                birthdate.classList.remove("invalid");
+                birthdateError.textContent = "";
+            }
+
+            const username = document.getElementsByName("u_name")[0];
+            const usernameError = document.getElementById("username_error");
+            if (!username.value) {
+                valid = false;
+                username.classList.add("invalid");
+                usernameError.textContent = "Your username is required.";
+            } else {
+                username.classList.remove("invalid");
+                usernameError.textContent = "";
+            }
+
+            const email = document.getElementsByName("email")[0];
+            const emailError = document.getElementById("email_error");
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email.value && !emailPattern.test(email)) {
+                valid = false;
+                email.classList.add("invalid");
+                emailError.textContent = "Please enter a valid email address for shipping updates.";
+            } else {
+                email.classList.remove("invalid");
+                emailError.textContent = "";
+            }
+
+            const country = document.getElementsByName("country")[0];
+            const countryError = document.getElementById("country_error");
+            if (!country.value) {
+                valid = false;
+                country.classList.add("invalid");
+                countryError.textContent = "Please select a valid country.";
+            } else {
+                country.classList.remove("invalid");
+                countryError.textContent = "";
+            }
+
+            const state = document.getElementsByName("state")[0];
+            const stateError = document.getElementById("state_error");
+            if (!state.value) {
+                valid = false;
+                state.classList.add("invalid");
+                stateError.textContent = "Please select a valid country.";
+            } else {
+                state.classList.remove("invalid");
+                stateError.textContent = "";
+            }
+
+
+            if (!valid) event.preventDefault();
+        });
+    </script>
+
+</body>
+
+</html>

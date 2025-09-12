@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout example</title>
+</head>
+
+<body>
+    <div id="titles">
+        <h1>Checkout form</h1>
+        <p>Below is an example form built entirely with Bootstrap’s form controls. Each required form group has
+            a
+            validation
+            state that can be triggered by attempting to submit the form without completing it.</p>
+    </div>
+    <div id="whole">
+        <div id="leftmain">
+
+            <div id="inputs">
+                <form id="checkoutForm" action="" method="get">
+                    <div id="main1">
+                        <h3>Billing address</h3>
+                        <div id="nameinput">
+                            <div id="fnameinput">
+                                <label>First name</label><br>
+                                <input type="text" name="f_name" required>
+                            </div>
+                            <div id="lnameinput">
+                                <label>Last name</label><br>
+                                <input type="text" name="l_name" required>
+                            </div>
+                        </div>
+
+                        <div id="birthdateinput">
+                            <label>Birth date</label><br>
+                            <input type="date" name="birthdate" required>
+                        </div>
+
+                        <div id="unameinput">
+                            <label>Username</label><br>
+                            <span>@</span>
+                            <input type="text" name="u_name" required></input>
+                        </div>
+
+                        <div id="emailinput">
+                            <label>Email<span>(Optional)</span></label><br>
+                            <input type="text" name="email">
+                        </div>
+
+                        <div id="countrystateinput">
+                            <div id="countryinput">
+                                <label for="country">Country</label><br>
+                                <select id="country" name="country" required>
+                                    <option value="" selected>Choose...</option>
+                                    <option value="us">United States</option>
+                                </select>
+                            </div>
+                            <div id="stateinput">
+                                <label for="state">State</label><br>
+                                <select id="state" name="state" required>
+                                    <option value="" selected>Choose...</option>
+                                    <option value="california">California</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="main2">
+                        <div id="checkbox">
+                            <input type="checkbox" name="sameaddress" id="sameaddress" value="true">
+                            <label for="sameaddress">Shipping address is the same as my billing address</label><br>
+                            <input type="checkbox" name="saveinfo" id="saveinfo" value="true">
+                            <label for="saveinfo">Save this information for next time</label>
+                        </div>
+                    </div>
+
+                    <div id="main3">
+                        <h3>Payment</h3>
+                        <div id="paymentinput">
+                            <input type="radio" name="payment" id="credit" value="credit" checked>
+                            <label for="credit">Credit card</label><br>
+                            <input type="radio" name="payment" id="debit" value="debit">
+                            <label for="debit">Debit card</label><br>
+                            <input type="radio" name="payment" id="paypal" value="paypal">
+                            <label for="paypal">Pay Pal</label><br>
+                        </div>
+                    </div>
+
+                    <div id="main4">
+                        <textarea id="proposal" name="proposal" rows="5" cols="40"
+                            placeholder="Is there any proposal...?"></textarea>
+                    </div>
+
+                    <div id="main5">
+                        <input type="submit" value="Continue to checkout">
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div id="rightmain">
+                <h3>Your cart</h3><br>
+                <label>Omission</label>
+            </div>
+        </div>
+        <div id="bottom">
+            <label>© 2017–2022 Company Name</label><br>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Support</a>
+        </div>
+    </div>
+</body>
+
+</html>
